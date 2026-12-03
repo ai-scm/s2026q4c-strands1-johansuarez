@@ -1,26 +1,57 @@
 services:
-  dynamodb-init:
-    image: amazon/dynamodb-local:latest
-    user: root
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - >
-        chown -R dynamodblocal /home/dynamodblocal/data &&
-        chmod -R u+rwX /home/dynamodblocal/data
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b-instruct}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+
+      DYNAMODB_ENDPOINT_URL: http://dynamodb:8000
+      DYNAMODB_REGION: us-east-1
+      DYNAMODB_TABLE: agent-sessions
+
+      CHROMA_PATH: storage/chroma
+      CHROMA_COLLECTION: travel-knowledge
+      KNOWLEDGE_PATH: data/knowledge
+
+    depends_on:
+      ollama:
+        condition: service_healthy
+      dynamodb:
+        condition: service_started
+
     volumes:
-      - dynamodb-data:/home/dynamodblocal/data
+      - chroma-data:/app/storage
+
+  ollama:
+    image: ollama/ollama:latest
+
+    volumes:
+      - ollama-data:/root/.ollama
+
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   dynamodb:
     image: amazon/dynamodb-local:latest
+
     command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+
     working_dir: /home/dynamodblocal
-    depends_on:
-      dynamodb-init:
-        condition: service_completed_successfully
+
     ports:
       - "127.0.0.1:8000:8000"
+
     volumes:
       - dynamodb-data:/home/dynamodblocal/data
 
 volumes:
   dynamodb-data:
+  ollama-data:
+  chroma-data:
