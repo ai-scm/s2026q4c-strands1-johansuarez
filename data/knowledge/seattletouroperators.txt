@@ -1,0 +1,52 @@
+# Seattle Tour Operators Directory
+
+Sample internal company knowledge base.
+All records are demonstration data, not verified commercial offers.
+
+### Puget Sound Express
+Category: Water activities
+Specialty: Whale watching and marine wildlife
+Location: Seattle Waterfront
+Services: 3-4 hour whale watching tours and private charters
+Highlights: Orcas, harbor seals and marine birds
+Internal reference: SEA-WATER-001
+
+### Seattle Harbor Tours
+Category: Water activities
+Specialty: Harbor cruises and skyline tours
+Location: Seattle Waterfront
+Services: Harbor tours, locks tours and dinner cruises
+Highlights: Elliott Bay and Seattle skyline
+Internal reference: SEA-WATER-002
+
+### Argosy Cruises
+Category: Water activities
+Specialty: Sightseeing cruises
+Location: Seattle Waterfront
+Services: Lake Washington and Lake Union tours
+Highlights: Floating bridges and houseboats
+Internal reference: SEA-WATER-003
+
+### Seattle Food Tours
+Category: Land activities
+Specialty: Culinary walking tours
+Location: Pike Place Market
+Services: Food tours and private group tours
+Highlights: Local restaurants and coffee culture
+Internal reference: SEA-LAND-001
+
+### Underground Tour Company
+Category: Land activities
+Specialty: Historical underground tours
+Location: Pioneer Square
+Services: Guided historical tours
+Highlights: Seattle history and architecture
+Internal reference: SEA-LAND-002
+
+### Seattle Bike Tours
+Category: Adventure activities
+Specialty: Bicycle tours and rentals
+Location: Seattle Waterfront
+Services: Guided bicycle tours and custom routes
+Highlights: Waterfront paths and neighborhood exploration
+Internal reference: SEA-ADVENTURE-001
