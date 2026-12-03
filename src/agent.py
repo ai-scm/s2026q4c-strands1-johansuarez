@@ -12,7 +12,10 @@ from src.tools.weather import weather_forecast
 load_dotenv()
 
 
-def create_agent() -> Agent:
+def create_agent(
+    messages: list | None = None
+) -> Agent:
+
     model = OllamaModel(
         host=os.getenv(
             "OLLAMA_HOST",
@@ -28,5 +31,6 @@ def create_agent() -> Agent:
             flight_search,
             weather_forecast
         ],
+        messages=messages or [],
         callback_handler=None
     )
