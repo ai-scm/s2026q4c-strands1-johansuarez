@@ -7,6 +7,7 @@ from strands.models.ollama import OllamaModel
 from src.prompts import TRAVEL_AGENT_PROMPT
 from src.tools.flights import flight_search
 from src.tools.weather import weather_forecast
+from src.tools.tours import retrieve_tours
 
 
 load_dotenv()
@@ -29,7 +30,8 @@ def create_agent(
         system_prompt=TRAVEL_AGENT_PROMPT,
         tools=[
             flight_search,
-            weather_forecast
+            weather_forecast,
+            retrieve_tours
         ],
         messages=messages or [],
         callback_handler=None
