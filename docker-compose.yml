@@ -1,8 +1,22 @@
 services:
+  dynamodb-init:
+    image: amazon/dynamodb-local:latest
+    user: root
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        chown -R dynamodblocal /home/dynamodblocal/data &&
+        chmod -R u+rwX /home/dynamodblocal/data
+    volumes:
+      - dynamodb-data:/home/dynamodblocal/data
+
   dynamodb:
     image: amazon/dynamodb-local:latest
     command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
     working_dir: /home/dynamodblocal
+    depends_on:
+      dynamodb-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
