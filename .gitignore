@@ -1,0 +1,30 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Persistencia local
+storage/
+*.db
+*.sqlite3
+
+# Archivos temporales
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# AWS SAM
+.aws-sam/
+samconfig.toml
