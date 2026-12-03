@@ -2,3 +2,4 @@ strands-agents[ollama]
 python-dotenv
 requests
 boto3
+chromadb
