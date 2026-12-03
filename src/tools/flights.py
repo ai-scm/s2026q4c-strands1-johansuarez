@@ -19,7 +19,12 @@ FLIGHTS = {
 
 @tool
 def flight_search(city: str) -> dict:
-    """Search for simulated flight options to a destination.
+    """Find simulated flights and airline recommendations
+    for a destination city.
+
+    Use this tool when the user asks about flights,
+    airlines, carriers or travel options.
+    No departure city or travel date is required.
 
     Args:
         city: Destination city in English.
